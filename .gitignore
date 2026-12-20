@@ -1,0 +1,24 @@
+# Dependencies and generated build output
+node_modules/
+.next/
+out/
+tsconfig.tsbuildinfo
+
+# Local environment files (keep the documented example)
+.env*
+!.env.example
+
+# Local photo uploads and standalone design reference
+/images/
+/dk-flower-shop-design-prototype.html
+
+# Unused source copies; only assets referenced by the app are committed
+/public/images/products/blue-orchid-bouquet.jpeg
+/public/images/products/bright-sunflower-bouquet.jpeg
+/public/images/products/floral-room-display.jpeg
+/public/images/products/floral-table-decor.jpeg
+/public/images/products/mixed-celebration-bouquet.jpeg
+/public/images/products/pink-lily-bouquet.jpeg
+/public/images/products/red-rose-bouquet-original.jpeg
+/public/images/products/white-red-lily-bouquet.jpeg
+/public/images/products/window-floral-display.jpeg
