@@ -1,3 +1,21 @@
-'use client';
-import {useMemo,useState} from 'react';import {useEffect} from 'react';import {Search,SlidersHorizontal} from 'lucide-react';import {products} from '@/data/products';import {ProductGrid} from '@/components/cards';
-export default function Shop(){const [category,setCategory]=useState('All Flowers');const [query,setQuery]=useState('');const [sort,setSort]=useState('featured');const cats=['All Flowers','Rose Bouquets','Birthday','Anniversary','Wedding','Decor'];const filtered=useMemo(()=>{let a=products.filter(p=>(category==='All Flowers'||p.category===category||category==='Wedding'&&p.category==='Custom'||category==='Decor'&&p.category==='Custom')&&`${p.name} ${p.category}`.toLowerCase().includes(query.toLowerCase()));if(sort==='price-low')a=[...a].sort((x,y)=>x.price-y.price);if(sort==='price-high')a=[...a].sort((x,y)=>y.price-x.price);return a},[category,query,sort]);useEffect(()=>{const requested=new URLSearchParams(window.location.search).get('category');if(requested&&cats.includes(requested))setCategory(requested)},[]);return <><section className="page-hero"><span className="eyebrow">FLOWERS FOR YOUR MOMENTS</span><h1>Our Flower Collection</h1><p>Explore fresh flowers, beautiful bouquets and customised arrangements for every special occasion.</p></section><section className="shop-layout"><div className="shop-toolbar"><div className="filter-tabs">{cats.map(c=><button className={category===c?'selected':''} onClick={()=>setCategory(c)} key={c}>{c}</button>)}</div><div className="shop-tools"><label className="search-box"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search flowers" aria-label="Search products"/></label><label className="sort-box"><SlidersHorizontal size={15}/><select value={sort} onChange={e=>setSort(e.target.value)} aria-label="Sort products"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></label></div></div>{filtered.length?<ProductGrid items={filtered}/>:<div className="empty-state"><span>✳</span><h2>No blooms found just yet.</h2><p>Try another search or category.</p></div>}</section></>}
+import type { Metadata } from 'next';
+import { Breadcrumbs } from '@/components/breadcrumbs';
+import { Suspense } from 'react';
+import { ShopClient } from './shop-client';
+
+export const metadata: Metadata = {
+  title: 'Buy Flowers & Bouquets Online | Delivery in Delhi Cantt',
+  description: 'Shop 60+ fresh flower bouquets online: roses, lilies, orchids, birthday & anniversary flowers and decoration packages with same-day delivery in Delhi Cantt.',
+  alternates: { canonical: '/shop' },
+};
+
+export default function ShopPage() {
+  return (
+    <section className="container py-6 md:py-10">
+      <Breadcrumbs items={[['Home', '/'], ['Products', '/shop']]} />
+      <h1 className="h-section mt-6">Our Flower Collection</h1>
+      <p className="sub-section">Explore fresh flowers, beautiful bouquets and customised arrangements for every special occasion.</p>
+      <Suspense fallback={<div className="h-96" />}><ShopClient /></Suspense>
+    </section>
+  );
+}

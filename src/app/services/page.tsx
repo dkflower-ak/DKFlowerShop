@@ -1,4 +1,45 @@
-import type {Metadata} from 'next';import Link from 'next/link';import {ArrowRight,Flower2,Heart,CarFront,Sparkles,MessageCircle} from 'lucide-react';import {Reveal} from '@/components/motion';import {whatsappUrl} from '@/lib/whatsapp';
-export const metadata:Metadata={title:'Floral Services | Weddings, Garlands & Events in Delhi Cantonment',description:'Explore custom bouquets, wedding jaimala and floral arrangements, car decoration and event flowers from DK Flower Shop in Delhi Cantonment.',alternates:{canonical:'/services'}};
-const services=[{n:'01',icon:Flower2,title:'Wedding Garlands (Jaimala)',copy:'Wedding garlands and floral arrangements for a day that deserves to feel entirely yours. Please enquire with your date and ideas.'},{n:'02',icon:Heart,title:'Event Floral Decor',copy:'Flowers for celebrations and gatherings, from considered accents to a fuller floral look.'},{n:'03',icon:CarFront,title:'Car Decoration',copy:'Floral details for wedding car decoration, planned around your style and occasion.'},{n:'04',icon:Flower2,title:'Birthday Arrangements',copy:'Bright flowers and custom bouquets for a birthday worth celebrating.'},{n:'05',icon:Heart,title:'Anniversary Flowers',copy:'Roses and personal arrangements to mark your anniversary.'},{n:'06',icon:Sparkles,title:'Custom Bouquets',copy:'A colour, a flower, a feeling, a little note. Tell us what you’re imagining and we’ll discuss a bouquet made around it.'}];
-export default function Services(){const photos=['/images/products/pink-lily-bouquet-cutout.png','/images/services/floral-table-decor.jpeg','/images/products/red-rose-bouquet-cutout.png','/images/products/pink-lily-bouquet-cutout.png','/images/products/rose-box-arrangement.jpeg','/images/products/mixed-celebration-bouquet-cutout.png'];return <><section className="page-hero"><h1>Our Services</h1><p>More than just flowers — we create beautiful floral moments<br/>for your special occasions.</p></section><section className="services-page-grid">{services.map((s,i)=><Reveal className="service-detail-card" key={s.n}><img className="service-card-image" src={photos[i]} alt={`${s.title} floral service`}/><h2>{s.title}</h2><p>{s.copy}</p><a href={whatsappUrl(`Hello DK Flower Shop, I would like to enquire about ${s.title}. Please let me know the options.`)}>Enquire about this service <ArrowRight size={15}/></a></Reveal>)}</section></>}
+import type { Metadata } from 'next';
+import { Breadcrumbs } from '@/components/breadcrumbs';
+import Link from 'next/link';
+import { MessageCircle, ArrowRight } from 'lucide-react';
+import { services } from '@/data/services';
+import { MSG, whatsappUrl } from '@/lib/whatsapp';
+
+export const metadata: Metadata = {
+  title: 'Flower Decoration Services | Car, Wedding, Room & Funeral',
+  description: 'Car, wedding, room & funeral decoration, bridal bouquets, flower jewellery, custom bouquets and wholesale flowers in Delhi Cantt.',
+  alternates: { canonical: '/services' },
+};
+
+export default function ServicesPage() {
+  return (
+    <section className="container py-6 md:py-10">
+      <Breadcrumbs items={[['Home', '/'], ['Services', '/services']]} />
+      <h1 className="h-section mt-6">Our Services</h1>
+      <p className="sub-section">More than just flowers. We create beautiful floral experiences for your special moments.</p>
+      <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+        {services.map((s, i) => (
+          <article key={s.title} className="card group flex flex-col overflow-hidden fade-up" style={{ animationDelay: `${i * 60}ms` }}>
+            <div className="aspect-[4/3] overflow-hidden"><img src={s.image} alt={s.title} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" /></div>
+            <div className="flex flex-1 flex-col p-3 text-center sm:p-5">
+              <h2 className="text-sm font-semibold sm:text-base">{s.title}</h2>
+              <p className="mt-1 hidden flex-1 text-sm text-muted sm:block">{s.text}</p>
+              <div className="mt-3 flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-4">
+                {s.href && <Link href={s.href} className="inline-flex items-center gap-1 text-xs font-semibold text-ink hover:text-brand sm:text-sm">View designs <ArrowRight size={14} /></Link>}
+                <a href={whatsappUrl(MSG.service(s.title))} target="_blank" rel="noopener"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand hover:underline sm:text-sm">
+                  <MessageCircle size={15} />Enquire Now
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div className="mt-14 rounded-3xl bg-blush p-8 text-center md:p-12">
+        <h2 className="font-serif text-2xl font-bold text-brand md:text-3xl">Planning a wedding or event?</h2>
+        <p className="mx-auto mt-3 max-w-lg text-muted">Share your date, venue and theme. We&apos;ll send ideas and a quote.</p>
+        <a href={whatsappUrl(MSG.quote())} target="_blank" rel="noopener" className="btn-primary mt-6"><MessageCircle size={18} />Get a Free Quote</a>
+      </div>
+    </section>
+  );
+}

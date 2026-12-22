@@ -1,3 +1,54 @@
-import type {Metadata} from 'next';import Link from 'next/link';import {ArrowRight,Flower2,Heart,Leaf} from 'lucide-react';import {business} from '@/config/business';
-export const metadata:Metadata={title:'About DK Flower Shop | A Local Florist in Delhi Cantonment',description:'Meet DK Flower Shop, your neighbourhood florist near Sadar Bazaar in Delhi Cantonment. Flowers and custom arrangements for meaningful moments.',alternates:{canonical:'/about'}};
-export default function About(){return <><section className="about-hero"><div><span className="eyebrow">A NEIGHBOURHOOD FLOWER SHOP</span><h1>Flowers have a way of <em>saying it all.</em></h1><p>And we’re here to help you find just the right ones.</p><Link className="button primary" href="/shop">Find your flowers <ArrowRight size={16}/></Link></div><img src="/images/services/floral-room-display.jpeg" alt="Floral arrangements prepared for an event"/></section><section className="about-story"><div className="eyebrow">OUR LITTLE CORNER OF DELHI</div><div><h2>Rooted in the neighbourhood.<br/><em>Here for the moments.</em></h2><p>DK Flower Shop is a local florist in Sadar Bazaar, Delhi Cantonment. We create and share flowers for the occasions that bring people closer: birthdays, anniversaries, weddings, celebrations and the everyday moments in between.</p><p>Our arrangements can be personal, traditional, playful or simple. Tell us what you’re looking for and we’ll help you explore what’s available.</p><Link className="text-link" href="/contact">Come say hello <ArrowRight size={15}/></Link></div></section><section className="about-values"><div><Flower2/><h3>Thoughtful flowers</h3><p>Carefully considered arrangements, made around your occasion.</p></div><div><Heart/><h3>Personal touches</h3><p>Your ideas and preferences are always part of the conversation.</p></div><div><Leaf/><h3>Local connection</h3><p>Based near Sadar Bazaar, serving our Delhi neighbourhood.</p></div></section><section className="about-address"><div><span className="eyebrow">FIND OUR SHOP</span><h2>Come by <em>the neighbourhood.</em></h2><p>{business.address}</p><a className="text-link" href={business.map} target="_blank" rel="noreferrer">Open directions <ArrowRight size={15}/></a></div><div className="address-art">✳<span>FLOWERS<br/>FOR YOUR<br/>MOMENTS</span></div></section></>}
+import type { Metadata } from 'next';
+import { Breadcrumbs } from '@/components/breadcrumbs';
+import Link from 'next/link';
+import { Check, ArrowRight } from 'lucide-react';
+import { business } from '@/config/business';
+import { LogoMark } from '@/components/logo';
+
+export const metadata: Metadata = {
+  title: 'About Us | Your Local Florist in Delhi Cantt',
+  description: 'DK Flower Shop is a trusted local florist in Sadar Bazaar, Delhi Cantonment, offering fresh flowers, bouquets and floral decor.',
+  alternates: { canonical: '/about' },
+};
+
+const POINTS = ['Fresh and high-quality flowers', 'Customised bouquets & flower jewellery', 'Wedding, car, room & event decoration', 'Funeral flowers & decoration', 'Wholesale flowers for events & resellers', 'Same-day delivery in nearby areas', '24 × 7 customer support'];
+
+export default function AboutPage() {
+  return (
+    <section className="container py-6 md:py-10">
+      <Breadcrumbs items={[['Home', '/'], ['About', '/about']]} className="mb-8" />
+      <div className="grid items-center gap-10 md:grid-cols-2 lg:gap-16">
+        <div className="relative">
+          <div className="overflow-hidden rounded-3xl shadow-card">
+            <img src="/images/shop/wedding-mandap-decoration.webp" alt="Fresh flower display at DK Flower Shop" className="aspect-[4/5] w-full object-cover" />
+          </div>
+          <div className="absolute -bottom-5 left-5 flex items-center gap-3 rounded-2xl bg-white p-3 pr-5 shadow-xl">
+            <LogoMark className="h-9 w-auto text-brand" />
+            <span className="text-sm leading-tight"><b className="block font-serif text-brand">DK Flower Shop</b><span className="text-xs text-muted">Sadar Bazaar, Delhi Cantt</span></span>
+          </div>
+        </div>
+        <div className="fade-up">
+          <span className="pill">About DK Flower Shop</span>
+          <h1 className="mt-4 text-3xl font-bold leading-tight md:text-4xl">Your Local Florist<br />in Delhi Cantt</h1>
+          <p className="mt-4 leading-relaxed text-muted">
+            DK Flower Shop is a trusted florist in Sadar Bazaar, Delhi Cantonment, offering fresh flowers, customised bouquets and complete floral solutions for every occasion, from birthdays and anniversaries to weddings and grand events.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2">{business.categories.map((c) => <span key={c} className="rounded-full border border-blush-200 px-3 py-1 text-xs font-medium">{c}</span>)}</div>
+          <ul className="mt-6 space-y-3">
+            {POINTS.map((p) => (
+              <li key={p} className="flex items-center gap-3 text-sm md:text-base">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-blush-100 text-brand"><Check size={14} strokeWidth={3} /></span>{p}
+              </li>
+            ))}
+          </ul>
+          <div className="card mt-8 grid grid-cols-3 divide-x divide-blush-200 py-5 text-center">
+            {business.stats.map((s) => (
+              <div key={s.label} className="px-2"><b className="block font-serif text-2xl text-brand md:text-3xl">{s.value}</b><span className="text-xs text-muted md:text-sm">{s.label}</span></div>
+            ))}
+          </div>
+          <Link href="/shop" className="btn-primary mt-8">Explore Our Flowers <ArrowRight size={18} /></Link>
+        </div>
+      </div>
+    </section>
+  );
+}
